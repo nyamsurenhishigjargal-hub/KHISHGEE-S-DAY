@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6f45b8">
+<title>KHISHGEE'S DAY</title>
+<style>
+:root{--p:#7046b8;--p2:#8d68d0;--pale:#f1ebfb;--ink:#38245d;--muted:#806f9a;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f8f6fc;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#6840aa,#9875d3);color:white;padding:26px 20px 30px;border-radius:0 0 28px 28px}
+.brand{font-weight:850;letter-spacing:1.2px;font-size:23px}.sub{opacity:.85;font-size:13px;margin-top:3px}
+h1{font-size:25px;line-height:1.2;margin:24px 0 6px}.tag{font-size:13px;opacity:.9}
+main{max-width:620px;margin:auto;padding:18px 15px 40px}
+.card{background:white;border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 5px 22px #3520520c}
+h2{font-size:17px;margin:0 0 13px}.muted{color:var(--muted);font-size:13px}
+label{font-size:13px;font-weight:650;display:block;margin:10px 0 5px}
+input{font:inherit;width:100%;border:1px solid #e4dced;border-radius:11px;padding:12px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.row .grow{flex:1}
+button{border:0;border-radius:12px;padding:12px 15px;font:inherit;font-weight:700;background:var(--p);color:white;cursor:pointer}
+button.secondary{background:var(--pale);color:var(--p)}button:disabled{opacity:.4;cursor:not-allowed}
+.full{width:100%;margin-top:12px}.task{display:flex;gap:10px;align-items:center;border:1px solid #eee8f5;border-radius:13px;padding:11px;margin:8px 0}
+.time{font-size:13px;font-weight:800;background:var(--pale);color:var(--p);padding:8px;border-radius:9px;white-space:nowrap}
+.taskname{flex:1;font-weight:650}.state{font-size:11px;color:var(--muted)}
+.pill{display:inline-block;background:#e9f7ed;color:#237a42;border-radius:30px;padding:6px 10px;font-size:12px;font-weight:700}
+.progress{height:9px;background:#eee8f5;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:var(--p2);transition:width .2s}
+.hidden{display:none!important}.preview{max-width:100%;max-height:220px;border-radius:12px;margin-top:10px}
+.note{background:#f6f1ff;border-radius:12px;padding:12px;color:#62458e;font-size:12px;line-height:1.5}
+footer{text-align:center;color:#9a8baa;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">KHISHGEE'S DAY 💜</div><div class="sub">Хишгээгийн нэг өдөр</div>
+ <h1>Өнөөдөр өөрийнхөө төлөө.</h1>
+ <div class="tag">Төлөвлө. Хий. Баталгаажуул.</div>
+</header>
+<main>
+ <section class="card">
+  <h2>Өдрийн зорилго</h2>
+  <div class="muted" id="today"></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="muted" id="progressText">0 ажил баталгаажсан</div>
+ </section>
+ <section class="card">
+  <h2>Миний өдрийн хуваарь</h2>
+  <div class="muted">Ажлуудаа нэмээд, өдөр эхлэхээс өмнө хуваариа түгжээрэй.</div>
+  <label for="taskName">Ажлын нэр</label><input id="taskName" placeholder="Жишээ: Математикийн даалгавар">
+  <div class="row">
+   <div class="grow"><label for="taskTime">Эхлэх цаг</label><input id="taskTime" type="time" value="08:00"></div>
+   <div class="grow"><label for="taskEnd">Дуусах цаг</label><input id="taskEnd" type="time" value="09:00"></div>
+  </div>
+  <button class="full" id="addBtn">＋ Ажил нэмэх</button>
+  <div id="taskList"></div>
+  <button class="full" id="lockBtn" disabled>🔒 Өдрийн хуваарь түгжих</button>
+  <button class="full secondary hidden" id="resetBtn">Маргаашийн шинэ хуваарь эхлүүлэх</button>
+  <div class="note" style="margin-top:12px">Түгжсэний дараа энэ өдрийн ажлын нэр, цагийг өөрчлөхгүй. Шинэ өдөрт шинэ хуваарь гаргана.</div>
+ </section>
+ <section class="card">
+  <h2>Зураг илгээж ажлаа баталгаажуулах</h2>
+  <div class="muted">Ажлаа сонгоод нотлох зургаа оруулна.</div>
+  <label for="proofTask">Ажил сонгох</label><select id="proofTask" style="width:100%;padding:12px;border:1px solid #e4dced;border-radius:11px;background:white;color:var(--ink)"></select>
+  <label for="photo">Зураг сонгох</label><input id="photo" type="file" accept="image/*" capture="environment">
+  <img id="preview" class="preview hidden" alt="Сонгосон зураг">
+  <button class="full" id="submitProof" disabled>Зураг илгээх</button>
+  <div id="proofResult" class="muted" style="margin-top:10px"></div>
+  <div class="note" style="margin-top:12px">Туршилтын хувилбар: зураг сонгож баталгаажуулалтын хүсэлт бүртгэнэ. Жинхэнэ AI зураг шалгалт энэ хувилбарт хараахан холбогдоогүй.</div>
+ </section>
+ <section class="card">
+  <h2>Сануулагч</h2>
+  <div class="muted">Хуваарь түгжсэний дараа энэ төхөөрөмж дээр мэдэгдэл зөвшөөрч болно.</div>
+  <button class="full secondary" id="notifyBtn">🔔 Мэдэгдэл зөвшөөрөх</button>
+  <div class="muted" id="notifyStatus" style="margin-top:8px"></div>
+  <div class="note" style="margin-top:10px">Энэ бол браузерын туршилтын сануулга. Апп хаалттай үед найдвартай дуугарах Android сэрүүлгийг дараагийн native хувилбарт хийнэ.</div>
+ </section>
+</main>
+<footer>Өөртөө амласан бол биелүүл. 💜<br>KHISHGEE'S DAY · Эхний туршилтын хувилбар</footer>
+<script>
+const $=id=>document.getElementById(id);
+let tasks=JSON.parse(localStorage.getItem('kd_tasks')||'[]');
+let locked=localStorage.getItem('kd_locked')==='1';
+let done=JSON.parse(localStorage.getItem('kd_done')||'[]');
+let proofs=JSON.parse(localStorage.getItem('kd_proofs')||'{}');
+$('today').textContent=new Intl.DateTimeFormat('mn-MN',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
+function save(){localStorage.setItem('kd_tasks',JSON.stringify(tasks));localStorage.setItem('kd_locked',locked?'1':'0');localStorage.setItem('kd_done',JSON.stringify(done));localStorage.setItem('kd_proofs',JSON.stringify(proofs));}
+function render(){
+ $('taskList').innerHTML='';
+ tasks.forEach((t,i)=>{let d=document.createElement('div');d.className='task';d.innerHTML=`<span class="time">${t.start}–${t.end}</span><span class="taskname"></span><span class="state">${done.includes(i)?'✓ Дууссан':(locked?'Хүлээгдэж байна':'Төлөвлөсөн')}</span>`;d.querySelector('.taskname').textContent=t.name;if(!locked){let b=document.createElement('button');b.className='secondary';b.textContent='Устгах';b.onclick=()=>{tasks.splice(i,1);save();render()};d.appendChild(b)}$('taskList').appendChild(d)});
+ $('lockBtn').classList.toggle('hidden',locked);$('resetBtn').classList.toggle('hidden',!locked);$('addBtn').disabled=locked;$('taskName').disabled=locked;$('taskTime').disabled=locked;$('taskEnd').disabled=locked;
+ $('lockBtn').disabled=locked||!tasks.length;
+ $('proofTask').innerHTML='<option value="">Ажил сонгоно уу</option>'+tasks.map((t,i)=>`<option value="${i}">${t.start} · ${escapeHtml(t.name)}</option>`).join('');
+ $('proofTask').disabled=!locked;$('photo').disabled=!locked;$('submitProof').disabled=!locked||!$('proofTask').value||!$('photo').files.length;
+ $('bar').style.width=(tasks.length?done.length/tasks.length*100:0)+'%';$('progressText').textContent=`${done.length} / ${tasks.length} ажил баталгаажсан`;
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('addBtn').onclick=()=>{let name=$('taskName').value.trim(),start=$('taskTime').value,end=$('taskEnd').value;if(!name)return alert('Ажлын нэрээ бичээрэй.');if(!start||!end||end<=start)return alert('Дуусах цаг эхлэх цагаас хойш байх ёстой.');tasks.push({name,start,end});tasks.sort((a,b)=>a.start.localeCompare(b.start));$('taskName').value='';save();render()};
+$('lockBtn').onclick=()=>{if(confirm('Өдрийн хуваарийг түгжих үү? Түгжсэний дараа өнөөдөр засах боломжгүй.')){locked=true;save();render()}};
+$('resetBtn').onclick=()=>{if(confirm('Шинэ өдрийн хуваарь эхлүүлэх үү? Өмнөх өдрийн жагсаалт энэ туршилтын дэлгэцээс солигдоно.')){tasks=[];done=[];proofs={};locked=false;save();render();$('proofResult').textContent=''}};
+$('photo').onchange=()=>{let f=$('photo').files[0];if(f){$('preview').src=URL.createObjectURL(f);$('preview').classList.remove('hidden')}else $('preview').classList.add('hidden');$('submitProof').disabled=!locked||!$('proofTask').value||!f};
+$('proofTask').onchange=()=>{$('submitProof').disabled=!locked||!$('proofTask').value||!$('photo').files.length};
+$('submitProof').onclick=()=>{let i=Number($('proofTask').value),f=$('photo').files[0];if(!f)return;proofs[i]={file:f.name,at:new Date().toISOString()};done=[...new Set([...done,i])];save();$('proofResult').innerHTML='Зураг сонгогдож, баталгаажуулах хүсэлт бүртгэгдлээ. <b>AI шалгалт холбогдоогүй тул энэ нь бодит AI баталгаа биш.</b>';render()};
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){$('notifyStatus').textContent='Энэ браузер мэдэгдэл дэмжихгүй байна.';return}let p=await Notification.requestPermission();$('notifyStatus').textContent=p==='granted'?'Мэдэгдэл зөвшөөрөгдлөө.':'Мэдэгдэл зөвшөөрөгдөөгүй.'};
+render();
+</script>
+</body></html>
